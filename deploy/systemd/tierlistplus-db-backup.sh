@@ -100,8 +100,12 @@ cleanup_partials() {
 }
 trap cleanup_partials EXIT
 
-SSH_RETRY_ATTEMPTS="${TAILSCALE_PREFLIGHT_ATTEMPTS}" SSH_RETRY_DELAY_SEC="${TAILSCALE_PREFLIGHT_DELAY_SEC}" \
-  retry "Tailscale backup target preflight" tailscale_preflight_once || fail "Tailscale backup target preflight failed"
+# A discovery ping can time out while SSH still establishes a working connection.
+# Keep the warm-up advisory; authenticated SSH setup decides target availability.
+if ! SSH_RETRY_ATTEMPTS="${TAILSCALE_PREFLIGHT_ATTEMPTS}" SSH_RETRY_DELAY_SEC="${TAILSCALE_PREFLIGHT_DELAY_SEC}" \
+  retry "Tailscale backup target preflight" tailscale_preflight_once; then
+  echo "Tailscale backup target preflight failed; trying authenticated SSH setup..." >&2
+fi
 retry "Backup target setup" remote_run "mkdir -p '${DB_DIR}' '${UPLOADS_DIR}'" || fail "Backup target setup failed"
 
 # 1) Stream PostgreSQL logical backup directly to UM890.

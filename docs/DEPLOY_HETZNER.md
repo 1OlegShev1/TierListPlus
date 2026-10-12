@@ -240,6 +240,9 @@ The backup job:
 - verifies checksums remotely
 - prunes backups older than `KEEP_DAYS` (default `21`)
 
+The Tailscale ping preflight is advisory. If discovery pings time out, the job
+still tries authenticated SSH with retries; a failed SSH setup stops the backup.
+
 The mini PC also runs a local safety prune timer:
 
 ```bash
