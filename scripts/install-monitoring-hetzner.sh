@@ -86,9 +86,7 @@ copy_file "${TELEGRAM_ALERT_SERVICE}" "${REMOTE_HOST}:/tmp/tierlistplus-telegram
   if sudo systemctl list-unit-files | grep -q '^tierlistplus-db-backup.service'; then
     sudo mkdir -p /etc/systemd/system/tierlistplus-db-backup.service.d
     printf '[Unit]\nOnFailure=tierlistplus-telegram-alert@%%n\n' | sudo tee /etc/systemd/system/tierlistplus-db-backup.service.d/alert.conf >/dev/null
-    if sudo systemctl list-unit-files | grep -q '^tierlistplus-telegram-success@.service'; then
-      printf '[Unit]\nOnSuccess=tierlistplus-telegram-success@%%n\n' | sudo tee /etc/systemd/system/tierlistplus-db-backup.service.d/success.conf >/dev/null
-    fi
+    sudo rm -f /etc/systemd/system/tierlistplus-db-backup.service.d/success.conf
   fi
   sudo systemctl daemon-reload
   sudo systemctl enable --now tierlistplus-healthcheck.timer

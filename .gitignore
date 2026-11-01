@@ -40,6 +40,9 @@ public/uploads/*
 # pi agent harness
 .pi/
 
+# local agent tool metadata
+/mcps/
+
 # generated import/export artifacts
 scripts/output/*
 !scripts/output/.gitkeep

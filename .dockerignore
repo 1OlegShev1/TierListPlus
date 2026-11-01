@@ -1,6 +1,7 @@
 .git
 .gitignore
 .claude
+mcps
 .env
 .env.production
 .env*.local
