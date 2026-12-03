@@ -1,3 +1,7 @@
+{
+    default_sni 46.62.140.254
+}
+
 {$APP_DOMAIN} {
     encode zstd gzip
 
@@ -33,4 +37,16 @@ asterlink.tierlistplus.com {
     handle {
         reverse_proxy 172.17.0.1:13100
     }
+}
+
+46.62.140.254 {
+    log_skip
+    tls {
+        issuer acme {
+            dir https://acme-v02.api.letsencrypt.org/directory
+            profile shortlived
+            disable_tlsalpn_challenge
+        }
+    }
+    reverse_proxy 172.17.0.1:13005
 }
