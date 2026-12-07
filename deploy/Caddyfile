@@ -39,6 +39,19 @@ asterlink.tierlistplus.com {
     }
 }
 
+www.nowradar.app {
+    redir https://nowradar.app{uri} permanent
+}
+
+nowradar.app {
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        X-Frame-Options "SAMEORIGIN"
+    }
+
+    reverse_proxy 172.17.0.1:13005
+}
+
 46.62.140.254 {
     log_skip
     tls {
@@ -48,5 +61,5 @@ asterlink.tierlistplus.com {
             disable_tlsalpn_challenge
         }
     }
-    reverse_proxy 172.17.0.1:13005
+    redir https://nowradar.app{uri} permanent
 }
